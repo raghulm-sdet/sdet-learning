@@ -1,5 +1,6 @@
 package com.raghul.sdet;
 
+import org.junit.jupiter.api.*;
 import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.AfterEach;
@@ -40,6 +41,12 @@ public class BankAccountTest
 	{
 		acc.deposit(1000);
 		assertEquals(1000.0, acc.getBalance(), 0.001);
+	}
+	
+	@Test
+	void testAccountBalance()
+	{
+		assertFalse(acc.getBalance() > 0, "New Acc Balance is 0");
 	}
 	
 	@Test
