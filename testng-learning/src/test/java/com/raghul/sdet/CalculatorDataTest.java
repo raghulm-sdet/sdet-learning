@@ -1,6 +1,7 @@
 package com.raghul.sdet;
 
 import org.testng.Assert;
+import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
@@ -9,10 +10,17 @@ public class CalculatorDataTest
 {
 	Calculator cl;
 	
-	@BeforeMethod
+	@BeforeMethod(alwaysRun = true)
 	public void setUp()
 	{
+		System.out.println("Setup : New Calculator Tab");
 		cl = new Calculator();
+	}
+	
+	@AfterMethod(alwaysRun = true)
+	public void tearDown()
+	{
+		System.out.println("Cleanup : done");
 	}
 	
 	@DataProvider(name = "addData")
@@ -25,11 +33,12 @@ public class CalculatorDataTest
 			{-1,1,0},
 			{0,0,0},
 			{590,1410,2000},
-			{10,-120,-110}
+			{10,-120,-110},
+			{100,250,350}
 		};
 	}
 	
-	@Test(dataProvider = "addData")
+	@Test(dataProvider = "addData", groups  = {"regression"})
 	public void testAdd(int a, int b, int expected)
 	{
 		Assert.assertEquals(cl.add(a, b), expected);
@@ -47,7 +56,7 @@ public class CalculatorDataTest
 		};
 	}
 	
-	@Test(dataProvider = "subData")
+	@Test(dataProvider = "subData", groups  = {"regression"})
 	public void testSub(int a, int b, int expected)
 	{
 		Assert.assertEquals(cl.sub(a, b), expected);
@@ -65,7 +74,7 @@ public class CalculatorDataTest
 		};
 	}
 	
-	@Test(dataProvider = "mulData")
+	@Test(dataProvider = "mulData", groups  = {"regression"})
 	public void testMul(int a, int b, int expected)
 	{
 		Assert.assertEquals(cl.mul(a, b), expected);
@@ -83,7 +92,7 @@ public class CalculatorDataTest
 		};
 	}
 	
-	@Test(dataProvider = "divData")
+	@Test(dataProvider = "divData", groups  = {"regression"})
 	public void testDiv(int a, int b, int expected)
 	{
 		Assert.assertEquals(cl.div(a, b), expected, 0.001);

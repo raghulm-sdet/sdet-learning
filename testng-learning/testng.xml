@@ -8,10 +8,10 @@
     </groups>
     <classes>
       <class name="com.raghul.sdet.CalculatorTngTest"/>
-      <class name="com.raghul.sdet.BankAccountTngTest"/>
+      <class name="com.raghul.sdet.CalculatorDataTest"/>
     </classes>
   </test>
-    <test name="Regression Tests">
+  <test name="Regression Tests">
     <groups>
       <run>
         <include name="regression"/>

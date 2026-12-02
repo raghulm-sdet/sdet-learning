@@ -37,13 +37,13 @@ public class CalculatorTngTest
 		Assert.assertEquals(calc.sub(550, 500), 50);
 	}
 	
-	@Test(groups = {"smoke","regression"})
+	@Test(groups = {"smoke"})
 	public void testMul()
 	{
 		Assert.assertEquals(calc.mul(10, 10), 100);
 	}
 	
-	@Test(groups = {"smoke"})
+	@Test(groups = {"regression"})
 	public void testDiv()
 	{
 		Assert.assertEquals(calc.div(20, 5), 4);
