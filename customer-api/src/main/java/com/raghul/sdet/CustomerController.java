@@ -15,6 +15,8 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 
 @RestController
 @RequestMapping("/customers")
@@ -26,10 +28,20 @@ public class CustomerController
 	{
 		this.jdbc = jdbc;
 	}
+	
+	private boolean isInvalid(Customer c)
+	{
+		return c.getName() == null || c.getName().trim().isEmpty()
+			|| c.getEmail() == null || c.getEmail().trim().isEmpty();
+	}
 
 	@PostMapping
 	public ResponseEntity<Customer> create(@RequestBody Customer c)
 	{
+		if (isInvalid(c))
+		{
+			return ResponseEntity.status(HttpStatus.BAD_REQUEST).build();
+		}
 		KeyHolder keyHolder = new GeneratedKeyHolder();
 		jdbc.update(con -> {
 			PreparedStatement ps = con.prepareStatement(
@@ -63,5 +75,36 @@ public class CustomerController
 			return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
 		}
 		return ResponseEntity.ok(found.get(0));
+	}
+	
+	@PutMapping("/{id}")
+	public ResponseEntity<Customer> update(@PathVariable("id") int id, @RequestBody Customer c)
+	{
+		if (isInvalid(c))
+		{
+			return ResponseEntity.status(HttpStatus.BAD_REQUEST).build();
+		}
+		int rows = jdbc.update(
+			"UPDATE api_customers SET name = ?, email = ? WHERE id = ?",
+			c.getName(), c.getEmail(), id);
+
+		if (rows == 0)
+		{
+			return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
+		}
+		c.setId(id);
+		return ResponseEntity.ok(c);
+	}
+
+	@DeleteMapping("/{id}")
+	public ResponseEntity<Void> delete(@PathVariable("id") int id)
+	{
+		int rows = jdbc.update("DELETE FROM api_customers WHERE id = ?", id);
+
+		if (rows == 0)
+		{
+			return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
+		}
+		return ResponseEntity.noContent().build();
 	}
 }
